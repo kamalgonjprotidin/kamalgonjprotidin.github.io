@@ -1,0 +1,5 @@
+---
+layout: default
+---
+<article><small>{{page.category}} • <time datetime="{{page.date|date_to_xmlschema}}"></time>{% if page.reporter %} • {{page.reporter}}{% endif %}</small><h1>{{page.title}}</h1>{% if page.image %}<img src="{{page.image}}" alt="">{% endif %}{{content}}
+<p><a href="https://www.facebook.com/sharer/sharer.php?u={{page.url|absolute_url|url_encode}}">📤 Facebook-এ শেয়ার করুন</a></p></article>

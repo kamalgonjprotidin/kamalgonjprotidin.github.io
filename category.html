@@ -1,0 +1,5 @@
+---
+layout: default
+---
+<h2 id="h"></h2><div class="g">{% for p in site.posts %}<a class="c" data-c="{{p.category}}" href="{{p.url}}">{% if p.image %}<img src="{{p.image}}" alt="">{% endif %}<div><small>{{p.category}} • <time datetime="{{p.date|date_to_xmlschema}}"></time></small><h3>{{p.title}}</h3></div></a>{% endfor %}</div>
+<script>const u=new URLSearchParams(location.search),c=u.get('c'),q=u.get('q');document.getElementById('h').textContent=c||('খোঁজ: '+(q||''));document.querySelectorAll('.c').forEach(e=>e.hidden=c?e.dataset.c!==c:!e.textContent.includes(q||''))</script>
