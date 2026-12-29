@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="manifest" href="/manifest.json"><title>প্রতিদিন অ্যাডমিন</title>
+<style>body{font-family:sans-serif;margin:0;padding:12px;background:#faf7f0;color:#111}section{background:#fff;border-radius:10px;padding:12px;margin:10px 0}input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:5px 0}button{background:#b91c1c;color:#fff;border:0;border-radius:8px}#msg{position:sticky;top:0;background:#fde68a;padding:8px}</style></head><body>
+<h2>কমলগঞ্জ প্রতিদিন অ্যাডমিন</h2><div id="msg">প্রস্তুত</div>
+<section><input id="tok" type="password" placeholder="GitHub token"><button onclick="connect()">সংযোগ করুন</button><button onclick="localStorage.removeItem('t');location.reload()">লগ আউট</button></section>
+<section><h3>সংবাদ লিখুন</h3><input id="title" placeholder="শিরোনাম"><select id="category"></select><select id="area"></select><input id="reporter" placeholder="প্রতিবেদক"><label><input id="featured" type="checkbox" style="width:auto"> স্লাইডারে দেখান</label><textarea id="body" rows="10" placeholder="বিস্তারিত"></textarea>ছবি<input id="photo" type="file" accept="image/*"><button onclick="run(publish)">প্রকাশ করুন</button><button onclick="clearForm()">নতুন ফর্ম</button></section>
+<section><h3>প্রকাশিত সংবাদ</h3><div id="list"></div></section>
+<section><h3>কভার ছবি</h3><input type="file" accept="image/*" onchange="run(()=>swap(this,'featured.jpg'))"><h3>প্রোফাইল ছবি</h3><input type="file" accept="image/*" onchange="run(()=>swap(this,'logo.jpg'))"></section>
+<section><h3>সেটিংস</h3><input id="editor" placeholder="সম্পাদকের নাম"><input id="phone" placeholder="মোবাইল"><input id="facebook_page" placeholder="Facebook Page লিংক"><input id="youtube" placeholder="YouTube লিংক"><button onclick="run(saveSet)">সংরক্ষণ</button></section>
+<a href="/">🌐 সাইট দেখুন</a>
+<script>
+const $=i=>document.getElementById(i),API='https://api.github.com/repos/kamalgonjprotidin/kamalgonjprotidin.github.io/contents/',F=['editor','phone','facebook_page','youtube'];
+let editing=null,oldImage='';
+async function gh(p,method='GET',data){const r=await fetch(API+p.split('/').map(encodeURIComponent).join('/')+(method=='GET'?'?t='+Date.now():''),{method,headers:{Authorization:'Bearer '+localStorage.getItem('t')},body:data&&JSON.stringify(data)});if(r.status==404&&method=='GET')return null;if(!r.ok)throw Error(r.status+' '+(await r.json()).message);return r.json()}
+const enc=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function put(path,content){const o=await gh(path);await gh(path,'PUT',{message:'Update '+path,content,sha:o?.sha})}
+async function run(f){$('msg').textContent='কাজ চলছে...';try{await f();$('msg').textContent='✅ হয়েছে। সাইটে দেখতে কয়েক মিনিট লাগবে।'}catch(e){$('msg').textContent='❌ '+e.message}}
+async function jpg(file){const im=await createImageBitmap(file),k=Math.min(1,1200/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8).split(',')[1]}
+async function swap(input,name){if(input.files[0])await put(name,await jpg(input.files[0]))}
+function fill(id,str){$(id).replaceChildren(...str.split(',').map(v=>new Option(v,v)))}
+function connect(){if($('tok').value)localStorage.setItem('t',$('tok').value.trim());$('tok').value='';run(load)}
+async function load(){const f=await gh('_config.yml');if(!f)throw Error('_config.yml পাওয়া যায়নি');let c=dec(f.content);
+if(!/^defaults:/m.test(c)){c=c.trimEnd()+'\ndefaults:\n  - scope: {path: "", type: posts}\n    values: {layout: post}\n';await put('_config.yml',enc(c))}
+const get=k=>(c.match(new RegExp('^'+k+': "(.*)"','m'))||[])[1]||'';
+fill('category',get('cats')+','+get('divs'));fill('area',get('areas'));F.forEach(k=>$(k).value=get(k));await listPosts()}
+async function listPosts(){const l=await gh('_posts')||[];$('list').replaceChildren(...l.reverse().slice(0,30).map(p=>{const d=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');d.append(p.name,a,x);a.textContent='✏️ সম্পাদনা';x.textContent='🗑️ মুছুন';a.onclick=()=>run(()=>edit(p.path));x.onclick=()=>{if(x.dataset.ok)run(async()=>{await gh(p.path,'DELETE',{message:'Delete',sha:p.sha});await listPosts()});else{x.dataset.ok=1;x.textContent='নিশ্চিত? আবার চাপুন'}};gh(p.path).then(f=>{const m=dec(f.content).match(/^title: *(.*)$/m);if(m)d.firstChild.textContent=m[1].replace(/^["']|["']$/g,'')});return d}))}
+async function edit(path){const s=dec((await gh(path)).content),m=s.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/),o={};m[1].split('\n').forEach(l=>{const r=l.match(/^(\w+): *(.*)$/);if(r){try{o[r[1]]=JSON.parse(r[2])}catch{o[r[1]]=r[2].replace(/^'|'$/g,'')}}});
+['title','category','area','reporter'].forEach(k=>$(k).value=o[k]||'');$('featured').checked=o.featured===true;$('body').value=m[2].replace(/{% (end)?raw %}/g,'').trim();editing=path;oldImage=o.image||'';scrollTo(0,0)}
+function clearForm(){editing=null;oldImage='';['title','reporter','body','photo'].forEach(k=>$(k).value='');$('featured').checked=false}
+async function publish(){if(!$('title').value.trim()||!$('body').value.trim())throw Error('শিরোনাম ও বিস্তারিত লিখুন');
+const stamp=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Dhaka'}).replace(/:/g,'').replace(' ','-');let image=oldImage;const f=$('photo').files[0];if(f){image='/images/'+stamp+'.jpg';await put(image.slice(1),await jpg(f))}
+const head=['title','category','area','reporter'].map(k=>k+': '+JSON.stringify($(k).value.trim()));head.push('layout: post','featured: '+$('featured').checked);if(image)head.push('image: '+JSON.stringify(image));
+await put(editing||'_posts/'+stamp+'.md',enc('---\n'+head.join('\n')+'\n---\n{% raw %}\n'+$('body').value+'\n{% endraw %}\n'));clearForm();await listPosts()}
+async function saveSet(){let c=dec((await gh('_config.yml')).content);F.forEach(k=>{const line=k+': "'+$(k).value.replace(/["\\]/g,'')+'"',re=new RegExp('^'+k+':.*$','m');c=re.test(c)?c.replace(re,()=>line):line+'\n'+c});await put('_config.yml',enc(c))}
+if(localStorage.getItem('t'))run(load);
+</script></body></html>
