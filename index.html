@@ -1,12 +1,23 @@
 ---
 layout: default
 ---
-<div class="tick"><b>শিরোনাম</b><div>{% for p in site.posts limit:6 %}<a href="{{p.url}}">• {{p.title}}</a>{% endfor %}</div></div>
+<div class="tick"><b>● শিরোনাম</b><span id="hl" style="flex:1;padding:4px 10px;overflow:hidden;text-overflow:ellipsis"></span><button onclick="step(-1)">‹</button><button onclick="paused=!paused;this.textContent=paused?'▶':'⏸'">⏸</button><button onclick="step(1)">›</button></div>
+<div id="heads" hidden>{% for p in site.posts limit:6 %}<a href="{{p.url}}">{{p.title}}</a>{% endfor %}</div>
+<div class="intro"><p>এই মাটির মানুষের কথা, এই মাটির খবর।</p><p>কমলগঞ্জের প্রতিটি গলি, প্রতিটি চা-বাগান, প্রতিটি মানুষের জীবনের ছোট-বড় ঘটনা আমরা তুলে ধরি সত্যের আলোয়। এখানে কোনো কৃত্রিমতা নেই, আছে শুধু আপনার পাশের মানুষের কথা, আপনার নিজের জীবনের প্রতিচ্ছবি।</p><p>আমরা বিশ্বাস করি, সংবাদ মানে শুধু ঘটনার বিবরণ নয়—মানুষের আশা-নিরাশা, সুখ-দুঃখের সঙ্গে গভীর সম্পর্ক। কমলগঞ্জ প্রতিদিন সেই সম্পর্ককে ধরে রাখে। প্রতিদিন নতুন তথ্য, নতুন সংবাদ, নতুন মানুষের গল্প নিয়ে হাজির হই আপনাদের সামনে।</p><p>চোখ রাখুন। মন রাখুন।</p><p>কমলগঞ্জের কথা আমরা বলি, কমলগঞ্জের মানুষের কণ্ঠে।</p></div>
 {% if site.posts.size == 0 %}<p>শীঘ্রই সংবাদ আসছে।</p>{% endif %}
 {% assign f = site.posts | where: "featured", true %}{% if f.size == 0 %}{% assign f = site.posts %}{% endif %}
 <div class="cols"><div class="slide">{% for p in f limit:5 %}<a class="c" data-c="{{p.category}}" href="{{p.url}}">{% if p.image %}<img src="{{p.image}}" alt="">{% endif %}<div><small>{{p.category}} • <time datetime="{{p.date|date_to_xmlschema}}"></time></small><h3>{{p.title}}</h3></div></a>{% endfor %}</div>
 <div class="list"><h2>সর্বশেষ</h2>{% for p in site.posts limit:8 %}<a href="{{p.url}}">{{p.title}}</a>{% endfor %}</div></div>
 <div class="ad">বিজ্ঞাপনের জন্য যোগাযোগ করুন</div>
-{% assign cats = site.cats | split: "," %}{% for c in cats %}{% assign list = site.posts | where: "category", c %}{% if list.size > 0 %}<h2><a href="/category.html?c={{c|url_encode}}">{{c}}</a></h2><div class="g">{% for p in list limit:4 %}<a class="c" data-c="{{p.category}}" href="{{p.url}}">{% if p.image %}<img src="{{p.image}}" alt="">{% endif %}<div><small>{{p.category}} • <time datetime="{{p.date|date_to_xmlschema}}"></time></small><h3>{{p.title}}</h3></div></a>{% endfor %}</div>{% endif %}{% endfor %}
+<h2>📰 সাম্প্রতিক ও নির্বাচিত সংবাদ</h2><div class="tabs"><button class="on" onclick="tab(0,this)">🕒 সর্বশেষ</button><button onclick="tab(1,this)">🔥 নির্বাচিত</button><button onclick="tab(2,this)">🗂️ বিভাগ অনুযায়ী</button></div>
+<div class="pane"><div class="g" id="all">{% for p in site.posts %}<a class="c" data-c="{{p.category}}" href="{{p.url}}">{% if p.image %}<img src="{{p.image}}" alt="">{% endif %}<div><small>{{p.category}} • <time datetime="{{p.date|date_to_xmlschema}}"></time></small><h3>{{p.title}}</h3></div></a>{% endfor %}</div><button id="more" onclick="n+=9;show()">➕ আরো সংবাদ দেখুন</button></div>
+<div class="pane" hidden><div class="g">{% assign f = site.posts | where: "featured", true %}{% for p in f limit:12 %}<a class="c" data-c="{{p.category}}" href="{{p.url}}">{% if p.image %}<img src="{{p.image}}" alt="">{% endif %}<div><small>{{p.category}} • <time datetime="{{p.date|date_to_xmlschema}}"></time></small><h3>{{p.title}}</h3></div></a>{% endfor %}</div></div>
+<div class="pane" hidden>{% assign cats = site.cats | split: "," %}{% for c in cats %}{% assign list = site.posts | where: "category", c %}{% if list.size > 0 %}<h2>{{c}}</h2><div class="g">{% for p in list limit:4 %}<a class="c" data-c="{{p.category}}" href="{{p.url}}">{% if p.image %}<img src="{{p.image}}" alt="">{% endif %}<div><small>{{p.category}} • <time datetime="{{p.date|date_to_xmlschema}}"></time></small><h3>{{p.title}}</h3></div></a>{% endfor %}</div>{% endif %}{% endfor %}</div>
+<div class="intro"><h2>কমিউনিটি কর্নার</h2><p>স্থানীয় সমস্যা, জনদুর্ভোগ বা যেকোনো ইতিবাচক উদ্যোগের খবর পাঠান আমাদের পেজে।</p><a class="btn" href="https://www.facebook.com/share/1FLYgw1mis/">✍️ খবর পাঠান</a></div>
 <h2>এক ক্লিকে বিভাগের খবর</h2><p>{% assign divs = site.divs | split: "," %}{% for c in divs %}<a class="btn" href="/category.html?c={{c|url_encode}}">{{c}}</a>{% endfor %}</p>
 {% if site.facebook_page != "" %}<h2>ফেসবুকে আমরা</h2><iframe title="Facebook" src="https://www.facebook.com/plugins/page.php?href={{site.facebook_page|url_encode}}&tabs=timeline&width=340&height=400" width="100%" height="400" style="border:0;max-width:340px"></iframe>{% endif %}
+<script>const H=[...document.querySelectorAll('#heads a')];let k=0,paused=false,n=9;
+function step(d){if(!H.length){hl.textContent='শীঘ্রই সংবাদ আসছে';return}k=(k+d+H.length)%H.length;hl.replaceChildren(H[k].cloneNode(true))}
+step(0);setInterval(()=>paused||step(1),4000);
+function show(){const a=[...all.children];a.forEach((e,j)=>e.hidden=j>=n);more.hidden=a.length<=n}show();
+function tab(t,b){document.querySelectorAll('.pane').forEach((p,j)=>p.hidden=j!==t);document.querySelectorAll('.tabs button').forEach(e=>e.classList.toggle('on',e===b))}</script>
