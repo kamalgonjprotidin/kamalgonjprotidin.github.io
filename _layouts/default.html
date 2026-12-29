@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% if page.title %}{{page.title|escape}} | {% endif %}{{site.title}}</title>
 <meta property="og:title" content="{{page.title|default:site.title|escape}}">{% if page.image %}<meta property="og:image" content="{{page.image|absolute_url}}">{% endif %}
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@ h2{border-left:6px solid var(--r);padding-left:8px;color:var(--n)}article{backgr
 .btn{display:inline-block;background:var(--n);color:#fff;padding:6px 14px;margin:4px;border-radius:4px}
 </style></head><body>
 <div class="top"><span id="now"></span><span><a href="https://www.facebook.com/share/1FLYgw1mis/">Facebook</a>{% if site.youtube != "" %} • <a href="{{site.youtube}}">YouTube</a>{% endif %} • <a href="mailto:kamalgonjprotidin@gmail.com">ইমেইল</a></span></div>
-<header><img src="https://kamalgonjprotidin.netlify.app/1000073903.jpg" alt=""><h1><a href="/"><img src="https://kamalgonjprotidin.netlify.app/1000073898.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle"> {{site.title}}</a></h1><small>মৌলভীবাজারের বিশ্বস্ত সংবাদ</small></header>
+<header><img src="/featured.jpg" alt=""><h1><a href="/"><img src="/logo.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle"> {{site.title}}</a></h1><small>কমলগঞ্জ, মৌলভীবাজার, বাংলাদেশ</small></header>
 <nav><a href="/">প্রচ্ছদ</a>{% assign cats = site.cats | split: "," %}{% for c in cats %}<a href="/category.html?c={{c|url_encode}}">{{c}}</a>{% endfor %}</nav>
 <div class="w bar"><details><summary>☰ বিভাগীয় সংবাদ</summary>{% assign divs = site.divs | split: "," %}{% for c in divs %}<a href="/category.html?c={{c|url_encode}}">{{c}}</a> {% endfor %}</details><form action="/category.html"><input name="q" placeholder="সংবাদ খুঁজুন"><button>খুঁজুন</button></form></div>
 <main class="w">{{content}}</main>
