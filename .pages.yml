@@ -1,0 +1,17 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: posts
+    label: সংবাদ
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    fields:
+      - { name: title, label: শিরোনাম, type: string, required: true }
+      - { name: category, label: বিভাগ, type: select, required: true, options: { values: [জনদুর্ভোগ, প্রশাসন, কৃষি ও পরিবেশ, প্রধান সংবাদ, জাতীয়, আন্তর্জাতিক, রাজনীতি, আইন-অপরাধ, কমলগঞ্জ, মৌলভীবাজার, সারাদেশ, শিক্ষা, খেলাধুলা, ধর্ম, স্বাস্থ্য, কৃষি, দুর্যোগ-দুর্ঘটনা, তথ্যপ্রযুক্তি, ইতিহাস-ঐতিহ্য, সংস্কৃতি, ঢাকা, সিলেট, সুনামগঞ্জ, হবিগঞ্জ, চট্টগ্রাম, খুলনা, রাজশাহী, রংপুর, বরিশাল, ময়মনসিংহ] } }
+      - { name: area, label: এলাকা, type: select, options: { values: [কমলগঞ্জ, শমশেরনগর, আদমপুর, ভানুগাছ, মৌলভীবাজার] } }
+      - { name: featured, label: স্লাইডারে দেখান, type: boolean }
+      - { name: image, label: ছবি, type: image }
+      - { name: reporter, label: প্রতিবেদক, type: string }
+      - { name: body, label: বিস্তারিত, type: rich-text }
