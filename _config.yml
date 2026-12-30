@@ -9,3 +9,6 @@ editor: ""
 phone: ""
 facebook_page: ""
 youtube: ""
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
