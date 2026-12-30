@@ -31,5 +31,6 @@ const stamp=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Dhaka'}).replace(/
 const head=['title','category','area','reporter'].map(k=>k+': '+JSON.stringify($(k).value.trim()));head.push('layout: post','featured: '+$('featured').checked);if(image)head.push('image: '+JSON.stringify(image));
 await put(editing||'_posts/'+stamp+'.md',enc('---\n'+head.join('\n')+'\n---\n{% raw %}\n'+$('body').value+'\n{% endraw %}\n'));clearForm();await listPosts()}
 async function saveSet(){let c=dec((await gh('_config.yml')).content);F.forEach(k=>{const line=k+': "'+$(k).value.replace(/["\\]/g,'')+'"',re=new RegExp('^'+k+':.*$','m');c=re.test(c)?c.replace(re,()=>line):line+'\n'+c});await put('_config.yml',enc(c))}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 if(localStorage.getItem('t'))run(load);
 </script></body></html>
