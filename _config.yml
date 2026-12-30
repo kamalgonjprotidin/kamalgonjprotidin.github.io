@@ -7,7 +7,7 @@ divs: "ঢাকা,সিলেট,সুনামগঞ্জ,হবিগঞ�
 areas: "কমলগঞ্জ,শমশেরনগর,আদমপুর,ভানুগাছ,মৌলভীবাজার"
 editor: ""
 phone: ""
-facebook_page: ""
+facebook_page: "https://www.facebook.com/share/1A1LwystHP/"
 youtube: ""
 defaults:
   - scope: {path: "", type: posts}
