@@ -1,0 +1,14 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>{{site.title}}</title>
+<link>https://kamalgonjprotidin.github.io/</link>
+<description>{{site.title}}</description>
+{% for p in site.posts limit:20 %}<item>
+<title>{{p.title | xml_escape}}</title>
+<link>https://kamalgonjprotidin.github.io{{p.url}}</link>
+<guid>https://kamalgonjprotidin.github.io{{p.url}}</guid>
+<pubDate>{{p.date | date_to_rfc822}}</pubDate>
+</item>{% endfor %}
+</channel></rss>
